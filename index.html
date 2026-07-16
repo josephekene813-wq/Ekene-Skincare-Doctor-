@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekene — Skin & Hair Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#1B1410;
+    --black-2:#241B15;
+    --gold:#C89B4A;
+    --gold-light:#E4C888;
+    --blush:#E7B8B0;
+    --rose:#7A3B34;
+    --ivory:#F3EAD9;
+    --card:#2A2019;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--ivory);
+    font-family:'Jost', sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--gold); color:var(--black); }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+  button{ font-family:inherit; cursor:pointer; }
+
+  .label{
+    font-size:0.68rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:60;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:24px 6vw;
+    background:linear-gradient(180deg, rgba(27,20,16,0.9), rgba(27,20,16,0));
+  }
+  .brand{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.6rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .brand span{ color:var(--gold); font-style:italic; font-weight:500; font-size:0.9rem; display:block; letter-spacing:0.15em; text-transform:uppercase; margin-top:-2px; }
+  .nav-links{ display:flex; gap:28px; align-items:center; }
+  .nav-links a{
+    text-decoration:none;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    border-bottom:1px solid transparent;
+    padding-bottom:3px;
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .nav-links a:hover{ border-color:var(--gold); color:var(--gold-light); }
+  @media (max-width:700px){ .nav-links a:nth-child(2), .nav-links a:nth-child(3){display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    align-items:stretch;
+  }
+  @media (max-width:900px){ .hero{ grid-template-columns:1fr; } }
+
+  .hero-copy{
+    display:flex; flex-direction:column; justify-content:center;
+    padding:150px 6vw 80px 6vw;
+    position:relative; z-index:2;
+  }
+  .hero-copy .label{ margin-bottom:22px; display:flex; align-items:center; gap:12px; }
+  .hero-copy .label::before{ content:""; width:34px; height:1px; background:var(--gold); display:inline-block; }
+
+  h1.hero-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:clamp(2.6rem, 5.6vw, 4.6rem);
+    line-height:1.02;
+    max-width:11ch;
+  }
+  h1.hero-title em{
+    font-style:italic;
+    font-weight:600;
+    background:linear-gradient(100deg, var(--gold-light), var(--gold) 60%, var(--rose));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero-sub{ margin-top:26px; max-width:42ch; color:#D8C9B4; font-size:1.02rem; }
+  .hero-actions{ margin-top:40px; display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 30px;
+    background:linear-gradient(100deg, var(--gold-light), var(--gold));
+    color:var(--black);
+    text-decoration:none;
+    font-size:0.76rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:600;
+    border:none;
+    border-radius:2px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 14px 30px -12px rgba(200,155,74,0.55); }
+  .btn.ghost{ background:transparent; color:var(--ivory); border:1px solid rgba(243,234,217,0.35); }
+  .btn.ghost:hover{ border-color:var(--gold); color:var(--gold-light); }
+
+  .hero-portrait{ position:relative; overflow:hidden; }
+  .hero-portrait img{ width:100%; height:100%; object-fit:cover; filter:saturate(1.05) contrast(1.03); }
+  .hero-portrait::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--black) 0%, transparent 22%); }
+  @media (max-width:900px){
+    .hero-portrait{ height:52vh; }
+    .hero-portrait::after{ background:linear-gradient(0deg, var(--black) 0%, transparent 30%); }
+    .hero-copy{ padding-top:120px; }
+  }
+
+  /* ---------- SECTION ---------- */
+  .section{ padding:110px 6vw; }
+  .section-head{ margin-bottom:56px; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
+  .section-head .heading{ max-width:56ch; }
+  .section-head .label{ margin-bottom:16px; display:flex; align-items:center; gap:12px; }
+  .section-head .label::before{ content:""; width:34px; height:1px; background:var(--gold); display:inline-block; }
+  .section-head h2{ font-family:'Cormorant Garamond', serif; font-weight:500; font-size:clamp(1.9rem, 3.6vw, 2.9rem); }
+  .section-head p{ margin-top:14px; color:#C9BBA4; font-size:0.96rem; }
+
+  /* ---------- SHOP FILTER BAR ---------- */
+  .shop-bar{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin-bottom:48px;
+  }
+  .chip{
+    padding:9px 18px;
+    border:1px solid rgba(200,155,74,0.35);
+    border-radius:20px;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    background:transparent;
+    color:#C9BBA4;
+    transition:all .2s ease;
+  }
+  .chip.active, .chip:hover{ background:var(--gold); color:var(--black); border-color:var(--gold); }
+
+  /* ---------- PRODUCT GRID ---------- */
+  .shop-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:30px;
+  }
+  @media (max-width:900px){ .shop-grid{ grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:560px){ .shop-grid{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--card);
+    border:1px solid rgba(200,155,74,0.18);
+    display:flex; flex-direction:column;
+    position:relative;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .card:hover{ transform:translateY(-6px); border-color:rgba(200,155,74,0.5); }
+  .badge{
+    position:absolute; top:14px; left:14px;
+    background:var(--rose);
+    color:var(--ivory);
+    font-size:0.62rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:5px 10px;
+    border-radius:2px;
+    z-index:2;
+  }
+  .card-media{
+    height:220px;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(120% 100% at 50% 20%, rgba(200,155,74,0.14), transparent 70%);
+    overflow:hidden;
+  }
+  .card-media img{
+    height:100%; width:100%;
+    object-fit:contain;
+    object-position:center;
+    filter:saturate(1.05) contrast(1.02);
+  }
+  .bottle{
+    width:64px; height:130px;
+    border-radius:9px 9px 5px 5px;
+    position:relative;
+    box-shadow:0 20px 30px -14px rgba(0,0,0,0.6);
+  }
+  .bottle::before{
+    content:"";
+    position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+    width:22px; height:14px;
+    background:inherit; filter:brightness(0.85);
+    border-radius:4px 4px 0 0;
+  }
+  .bottle .strip{
+    position:absolute; left:7px; right:7px; top:38px; height:40px;
+    background:rgba(27,20,16,0.85); border-radius:2px;
+    display:flex; align-items:center; justify-content:center; padding:5px;
+  }
+  .bottle .strip span{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:0.56rem; color:var(--gold-light); line-height:1.1; }
+  .b-blush{ background:linear-gradient(160deg, var(--blush), #C98D82); }
+  .b-gold{ background:linear-gradient(160deg, var(--gold-light), var(--gold)); }
+  .b-ivory{ background:linear-gradient(160deg, #EFE3CF, #C9BBA4); }
+  .b-rose{ background:linear-gradient(160deg, #D69A93, var(--rose)); }
+  .b-champagne{ background:linear-gradient(160deg, #F0DDAE, #C89B4A); }
+  .b-sand{ background:linear-gradient(160deg, #E4D6BC, #A9906A); }
+
+  .card-body{ padding:20px 20px 24px; border-top:1px solid rgba(200,155,74,0.15); }
+  .card-cat{ font-size:0.64rem; letter-spacing:0.14em; text-transform:uppercase; color:#8a7c65; margin-bottom:8px; }
+  .card-body h3{ font-family:'Cormorant Garamond', serif; font-weight:500; font-size:1.2rem; margin-bottom:10px; }
+  .price-row{ display:flex; align-items:baseline; gap:10px; margin-bottom:16px; }
+  .price-now{ color:var(--gold-light); font-size:0.95rem; }
+  .price-was{ color:#7a6c56; font-size:0.82rem; text-decoration:line-through; }
+  .card-btn{
+    width:100%;
+    padding:11px;
+    background:transparent;
+    border:1px solid rgba(200,155,74,0.4);
+    color:var(--ivory);
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    transition:all .2s ease;
+  }
+  .card-btn:hover{ background:var(--gold); color:var(--black); border-color:var(--gold); }
+  .flag{ font-size:0.62rem; color:#7a6c56; font-style:italic; margin-top:10px; }
+
+  /* ---------- SHELF PHOTO STRIP ---------- */
+  .shelf-strip{ background:var(--black-2); }
+  .shelf-photo-wrap{ display:flex; justify-content:center; }
+  .shelf-photo-wrap img{ width:min(320px, 70vw); border:1px solid rgba(200,155,74,0.25); }
+  .shelf-cap{ text-align:center; font-family:'Cormorant Garamond', serif; font-style:italic; color:#C9BBA4; margin-top:16px; }
+
+  /* ---------- ABOUT ---------- */
+  .about{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center; }
+  @media (max-width:860px){ .about{ grid-template-columns:1fr; } }
+  .about-portrait{ position:relative; border:1px solid rgba(200,155,74,0.3); padding:14px; }
+  .about-portrait img{ width:100%; }
+  .about-copy p{ color:#D8C9B4; margin-bottom:18px; max-width:52ch; }
+  .about-copy p strong{ color:var(--gold-light); font-weight:500; }
+
+  /* ---------- ORDER / CTA ---------- */
+  .order{ background:radial-gradient(120% 100% at 50% 0%, rgba(200,155,74,0.14), transparent 60%), var(--black); text-align:center; }
+  .order .section-head{ display:block; text-align:center; margin:0 auto 40px; }
+  .order .section-head .label{ justify-content:center; }
+  .order .section-head .label::before{ display:none; }
+  .order-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .order-note{ margin-top:26px; font-size:0.78rem; color:#8a7c65; max-width:50ch; margin-left:auto; margin-right:auto; }
+
+  footer{
+    padding:50px 6vw 30px;
+    border-top:1px solid rgba(200,155,74,0.2);
+    display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;
+  }
+  @media (max-width:700px){ footer{ grid-template-columns:1fr; gap:30px; } }
+  footer h4{ font-family:'Cormorant Garamond', serif; font-weight:500; font-size:1rem; margin-bottom:14px; color:var(--gold-light); }
+  footer p, footer a{ font-size:0.82rem; color:#a8987c; text-decoration:none; display:block; margin-bottom:8px; }
+  footer a:hover{ color:var(--gold-light); }
+  .foot-bottom{
+    grid-column:1 / -1;
+    margin-top:20px; padding-top:20px;
+    border-top:1px solid rgba(200,155,74,0.12);
+    font-size:0.72rem; color:#7a6c56;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- FLOATING WHATSAPP ---------- */
+  .wa-float{
+    position:fixed; bottom:26px; right:26px; z-index:70;
+    display:flex; align-items:center; gap:10px;
+  }
+  .wa-tip{
+    background:var(--ivory); color:var(--black);
+    font-size:0.72rem; padding:9px 14px; border-radius:6px;
+    box-shadow:0 10px 24px -10px rgba(0,0,0,0.5);
+    opacity:0; transform:translateX(6px);
+    transition:opacity .2s ease, transform .2s ease;
+    white-space:nowrap;
+  }
+  .wa-float:hover .wa-tip{ opacity:1; transform:translateX(0); }
+  .wa-btn{
+    width:54px; height:54px; border-radius:50%;
+    background:#2fbf5f;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; text-decoration:none;
+    box-shadow:0 12px 26px -8px rgba(47,191,95,0.6);
+    font-size:1.4rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .btn, .card, .wa-tip{ transition:none; }
+  }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Ekene<span>Skin &amp; Hair Care</span></div>
+  <div class="nav-links">
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#order">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="label">Skincare &amp; haircare, made to glow</div>
+    <h1 class="hero-title">Glow that starts <em>from within</em>.</h1>
+    <p class="hero-sub">Ekene is a small, honest shelf of skin and hair essentials — chosen and tested by hand, built for people who want a routine they can trust.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#shop">Shop now</a>
+      <a class="btn ghost" href="#order">Place an order</a>
+    </div>
+  </div>
+  <div class="hero-portrait">
+    <img src="portrait.png" alt="Ekene, founder">
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-head">
+    <div class="heading">
+      <div class="label">The shop</div>
+      <h2>Everything on the shelf, all in one place.</h2>
+      <p>A small edit of skin and hair essentials. Prices below are placeholders — swap in your real ones before you publish.</p>
+    </div>
+  </div>
+
+  <div class="shop-bar">
+    <button class="chip active">All</button>
+    <button class="chip">Skincare</button>
+    <button class="chip">Haircare</button>
+    <button class="chip">Personal Care</button>
+  </div>
+
+  <div class="shop-grid">
+
+    <div class="card">
+      <div class="card-media"><img src="products/face-cream.jpg" alt="Radiance-Enhancing Face Cream"></div>
+      <div class="card-body">
+        <div class="card-cat">Skincare</div>
+        <h3>Radiance-Enhancing Face Cream</h3>
+        <div class="price-row"><span class="price-now">₦4,500</span></div>
+        <button class="card-btn">Add to cart</button>
+        <p class="flag">All skin types — sample price, confirm your own</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media"><img src="products/body-oil.jpg" alt="Radiance-Enhancing Body Oil"></div>
+      <div class="card-body">
+        <div class="card-cat">Skincare</div>
+        <h3>Radiance-Enhancing Body Oil</h3>
+        <div class="price-row"><span class="price-now">₦3,500</span></div>
+        <button class="card-btn">Add to cart</button>
+        <p class="flag">Moisturizes &amp; brightens — 50mL / 1.69oz — sample price</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media"><img src="products/cleanser.jpg" alt="Radiance-Enhancing Cleanser"></div>
+      <div class="card-body">
+        <div class="card-cat">Skincare</div>
+        <h3>Radiance-Enhancing Cleanser</h3>
+        <div class="price-row"><span class="price-now">₦4,000</span></div>
+        <button class="card-btn">Add to cart</button>
+        <p class="flag">Controls acne &amp; unclogs pores — sample price</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media"><img src="products/body-milk.jpg" alt="Radiance-Enhancing Body Milk"></div>
+      <div class="card-body">
+        <div class="card-cat">Skincare</div>
+        <h3>Radiance-Enhancing Body Milk</h3>
+        <div class="price-row"><span class="price-now">₦6,500</span></div>
+        <button class="card-btn">Add to cart</button>
+        <p class="flag">Brightens &amp; reduces hyperpigmentation — 250mL / 8.45oz — sample price</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media"><img src="products/shower-gel.jpg" alt="Radiance-Enhancing Shower Gel"></div>
+      <div class="card-body">
+        <div class="card-cat">Personal Care</div>
+        <h3>Radiance-Enhancing Shower Gel</h3>
+        <div class="price-row"><span class="price-now">₦8,000</span></div>
+        <button class="card-btn">Add to cart</button>
+        <p class="flag">Mildly cleansing, great for sensitive skin — 500mL / 16.91oz — sample price</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section shelf-strip">
+  <div class="section-head">
+    <div class="heading">
+      <div class="label">Straight from the shelf</div>
+      <h2>Exactly as it's stocked today.</h2>
+    </div>
+  </div>
+  <div class="shelf-photo-wrap">
+    <img src="shelf.jpg" alt="Ekene product shelf">
+  </div>
+  <p class="shelf-cap">— no staged studio shot, just the real shelf</p>
+</section>
+
+<section class="section" id="about">
+  <div class="about">
+    <div class="about-portrait"><img src="portrait.png" alt="Ekene portrait"></div>
+    <div class="about-copy">
+      <div class="label" style="margin-bottom:16px; display:flex; align-items:center; gap:12px;"><span style="width:34px;height:1px;background:var(--gold);display:inline-block;"></span>The person behind the shelf</div>
+      <h2 style="font-family:'Cormorant Garamond', serif; font-weight:500; font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:20px;">Built on care, not shortcuts.</h2>
+      <p>I'm Ekene. This shelf started with a simple belief: <strong>skin and hair care shouldn't be complicated</strong> to actually work. Every product here earns its spot by doing its one job well.</p>
+      <p>It's a small, growing brand — no big studio, no big budget — just an honest routine, built one product at a time, for people who want results they can trust.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section order" id="order">
+  <div class="section-head">
+    <div class="heading">
+      <div class="label">Ready when you are</div>
+      <h2>Order your Ekene essentials today.</h2>
+    </div>
+  </div>
+  <div class="order-actions">
+    <a class="btn" href="https://wa.me/2349039503277" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="btn ghost" href="mailto:hello@example.com">Email an order</a>
+  </div>
+  <p class="order-note">Placeholder contact details above — replace the WhatsApp number and email with your real ones before this goes live.</p>
+</section>
+
+<footer>
+  <div>
+    <div class="brand" style="margin-bottom:14px;">Ekene<span>Skin &amp; Hair Care</span></div>
+    <p style="max-width:34ch;">A small, honest shelf of skin and hair essentials — built by hand, one product at a time.</p>
+  </div>
+  <div>
+    <h4>Shop</h4>
+    <a href="#shop">All products</a>
+    <a href="#shop">Skincare</a>
+    <a href="#shop">Haircare</a>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <a href="mailto:hello@example.com">hello@example.com</a>
+    <a href="https://wa.me/2349039503277">WhatsApp order line</a>
+    <p>Add your city / address here</p>
+  </div>
+  <div class="foot-bottom">
+    <div>© 2026 Ekene. Student project — web design &amp; development.</div>
+    <div>Designed with care, one shelf at a time.</div>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <span class="wa-tip">Questions about your skin? Chat with us</span>
+  <a class="wa-btn" href="https://wa.me/2349039503277" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+</div>
+
+</body>
+</html>
